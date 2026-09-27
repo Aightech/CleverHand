@@ -1,0 +1,287 @@
+/* @theme cleverhand
+ *
+ * Marp theme for CleverHand decks, applied aightech brand (~/dev/aightech-brand/BRAND.md).
+ * Tokens copied from brand.css v0.2; do not add a hex that is not there.
+ * Geometry = templates/deck: 1920 x 1080, 96 px margins, 12 cols x 122 px + 24 px gutters,
+ * title baseline 168 px, body from 232 px, footer band 1000-1080 px.
+ * Slide scale (1 pt = 2 px): hero 120 · h1 80 · h2 56 · lede 44 · body 36 · label 24.
+ *
+ * Classes (<!-- _class: ... -->):
+ *   cover      graticule, hero title, lede, cover burst, signed lockup; no footer
+ *   divider    section divider: eyebrow + title on the vertical centre
+ *   statement  one short line, large; for keyword slides
+ *   light      "Datasheet" tokens (bright rooms, print); combine with the others
+ * Blocks (inline HTML, --html):
+ *   <div class="cols">..</div>          two columns (add "c3" for three)
+ *   <div class="stats">..</div>         big mono numbers with a label
+ *   <span class="chip">ADS1293 · 3 ch</span>  spec chip
+ *   <p class="cap">..</p>               caption, mono 24 px muted
+ *   h6                                  eyebrow, mono caps +8 % tracking
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800;125,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+section {
+  /* Bench (dark), the default for screens */
+  --bg: #0B0E12; --surface: #141A21; --line: #242C36;
+  --text: #E8ECF0; --text-2: #B9C1C9; --muted: #8A939C;
+  --copper: #D07A3E; --signal: #56C2D6;
+  --tilt: var(--copper); --tilt-2: var(--signal);
+  --pass: #5BBF88; --warn: #E3A93B; --fail: #E5605A;
+  --f1: #1FA0BA; --f2: #C9713A; --f3: #8373DA; --f4: #A9871F; --f5: #CB638C;
+  --grat: url("theme/assets/graticule-dark.png");
+  --burst-foot: url("theme/assets/burst-footer-dark.svg");
+  --burst-cover: url("theme/assets/burst-cover-dark.svg");
+  --mark: url("theme/assets/cleverhand-dark.svg");
+  --lockup: url("theme/assets/cleverhand-lockup-signed-dark.svg");
+
+  --display: "Archivo", "Arial Black", Arial, sans-serif;
+  --sans: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Liberation Mono", monospace;
+
+  width: 1920px;
+  height: 1080px;
+  box-sizing: border-box;
+  padding: 232px 96px 112px;
+  background-color: var(--bg);
+  /* footer band: burst on the 1000 px rule, CleverHand mark under it */
+  background-image: var(--burst-foot), linear-gradient(var(--line), var(--line)), var(--mark);
+  background-repeat: no-repeat;
+  background-position: 90px 983px, 96px 1000px, 96px 1028px;
+  background-size: 232px 34px, 1728px 2px, 32px 32px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 36px;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+section.light {
+  /* Datasheet (light) */
+  --bg: #F3F5F7; --surface: #FFFFFF; --line: #D9DEE3;
+  --text: #151B22; --text-2: #38414B; --muted: #56606B;
+  --copper: #B8612A; --signal: #1A7185;
+  --pass: #3E9E6A; --warn: #B7841B; --fail: #C8433D;
+  --f1: #00809E; --f2: #B8612A; --f3: #6B5BC9; --f4: #9A7B1F; --f5: #C04F78;
+  --grat: url("theme/assets/graticule-light.png");
+  --burst-foot: url("theme/assets/burst-footer-light.svg");
+  --burst-cover: url("theme/assets/burst-cover-light.svg");
+  --mark: url("theme/assets/cleverhand-light.svg");
+  --lockup: url("theme/assets/cleverhand-lockup-signed-light.svg");
+}
+
+/* ---- type -------------------------------------------------------------------------- */
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin: 0;
+}
+
+/* title: bottom edge at 184 px so a one-line 80 px title sits on the 168 px baseline */
+h1 {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  bottom: calc(1080px - 184px);
+  font-size: 80px;
+  line-height: 1.05;
+}
+
+h2 { font-size: 56px; line-height: 1.1; margin: 0 0 24px; }
+h3 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; font-weight: 700; }
+
+h6 {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+p { margin: 0 0 24px; max-width: 1290px; }
+strong { font-weight: 600; color: var(--text); }
+em { font-style: normal; color: var(--tilt-2); }
+
+a { color: var(--tilt-2); text-decoration: none; border-bottom: 2px solid var(--line); }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--tilt-2);
+  background: none;
+  padding: 0;
+}
+
+/* ---- lists: ring outline bullets in muted ------------------------------------------ */
+
+ul, ol { margin: 0 0 24px; padding: 0; max-width: 1290px; }
+ul > li { list-style: none; position: relative; padding-left: 56px; margin: 0 0 20px; }
+ul > li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.42em;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--muted);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+ol { counter-reset: n; }
+ol > li { list-style: none; counter-increment: n; position: relative; padding-left: 72px; margin: 0 0 20px; }
+ol > li::before {
+  content: counter(n, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.1em;
+  font-family: var(--mono); font-size: 24px; letter-spacing: 0.08em; color: var(--tilt);
+}
+li > ul { margin: 12px 0 0; }
+li > ul > li { font-size: 30px; color: var(--text-2); margin-bottom: 8px; }
+
+/* ---- tables: mono caps headers, horizontal rules only, numbers right in mono ------- */
+
+table { border-collapse: collapse; font-size: 30px; margin: 0 0 24px; }
+th {
+  font-family: var(--mono); font-weight: 500; font-size: 22px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  text-align: left; padding: 0 40px 14px 0; border-bottom: 2px solid var(--line);
+}
+td { padding: 16px 40px 16px 0; border-bottom: 2px solid var(--line); vertical-align: top; }
+td code { color: var(--text); }
+th[style*="right"], td[style*="right"] { font-family: var(--mono); text-align: right; }
+
+/* ---- images ------------------------------------------------------------------------- */
+
+img { max-width: 100%; }
+img[alt~="panel"] { background: var(--surface); border: 2px solid var(--line); border-radius: 8px; }
+
+/* ---- blocks ------------------------------------------------------------------------- */
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.cols.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cols.w2 { grid-template-columns: 7fr 5fr; }
+.cols > div > :last-child { margin-bottom: 0; }
+.cols img { display: block; margin: 0 auto; }
+
+.panel {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 32px;
+}
+.panel h3 { margin-bottom: 12px; }
+.panel p, .panel li { font-size: 30px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; margin: 0 0 48px; }
+.stats.s3 { grid-template-columns: repeat(3, 1fr); }
+.stats > div { border-top: 2px solid var(--line); padding-top: 20px; }
+.stats b {
+  display: block; font-family: var(--mono); font-weight: 500;
+  font-size: 88px; line-height: 1; color: var(--text); letter-spacing: -0.02em;
+}
+.stats b small { font-size: 36px; color: var(--muted); letter-spacing: 0; margin-left: 8px; }
+.stats span { display: block; margin-top: 16px; font-size: 28px; color: var(--text-2); }
+.stats > div:first-child { border-top-color: var(--tilt); }
+.stats > div:nth-child(2) { border-top-color: var(--tilt-2); }
+
+.chip {
+  display: inline-block;
+  font-family: var(--mono); font-size: 24px; line-height: 1;
+  color: var(--text-2);
+  border: 2px solid var(--line); border-radius: 4px;
+  padding: 10px 16px; margin: 0 12px 12px 0;
+  white-space: nowrap;
+}
+.chip.c { border-color: var(--copper); color: var(--copper); }
+.chip.s { border-color: var(--signal); color: var(--signal); }
+
+.cap {
+  font-family: var(--mono); font-size: 24px; color: var(--muted);
+  letter-spacing: 0.02em; margin: 16px 0 0;
+}
+
+.muted { color: var(--muted); }
+.lede { font-size: 44px; line-height: 1.3; color: var(--text-2); max-width: 1500px; }
+
+/* module colour code: EMG Signal · Haptics Violet · E-skin Rose · integration Brass · aightech Copper */
+.m-emg { color: var(--f1); } .m-hap { color: var(--f3); } .m-skin { color: var(--f5); }
+.m-int { color: var(--f4); } .m-ait { color: var(--f2); }
+
+/* ---- page number, footer ------------------------------------------------------------ */
+
+section::after {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--muted);
+  right: 96px;
+  bottom: 30px;
+  padding: 0;
+}
+footer {
+  position: absolute; left: 152px; bottom: 30px; margin: 0; padding: 0;
+  font-family: var(--mono); font-size: 22px; line-height: 1; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+}
+header { display: none; }
+
+/* ---- cover -------------------------------------------------------------------------- */
+
+section.cover {
+  padding: 0 96px;
+  background-image: var(--grat), var(--burst-cover), var(--lockup);
+  background-position: 0 0, 91px 675px, 96px 920px;
+  background-size: 1920px 1080px, 1738px 82px, auto 64px;
+  justify-content: flex-start;
+}
+section.cover::after, section.cover footer { display: none; }
+section.cover h6 { position: absolute; left: 96px; top: 136px; }
+section.cover h1 {
+  bottom: calc(1080px - 640px);
+  font-size: 120px;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.0;
+  max-width: 1530px;
+}
+section.cover p {
+  position: absolute; left: 96px; top: 764px; max-width: 1530px;
+  font-size: 44px; line-height: 1.25; color: var(--text-2);
+}
+section.cover p.url {
+  top: auto; bottom: 96px; left: auto; right: 96px;
+  font-family: var(--mono); font-size: 24px; letter-spacing: 0.08em; color: var(--muted);
+}
+
+/* ---- divider ------------------------------------------------------------------------ */
+
+section.divider { justify-content: center; padding-top: 96px; }
+section.divider h1 { position: static; font-size: 80px; margin: 0 0 24px; }
+section.divider p { color: var(--muted); }
+
+/* ---- statement ---------------------------------------------------------------------- */
+
+section.statement { justify-content: center; padding-top: 96px; }
+section.statement h1 { position: static; font-size: 104px; line-height: 1.05; max-width: 1600px; margin: 0 0 40px; }
+section.statement p { font-size: 44px; color: var(--text-2); }
+
+/* ---- split backgrounds (![bg right]) keep the page colour behind renders -------------- */
+
+section[data-marpit-advanced-background="background"] { background-color: var(--bg); }
+section[data-marpit-advanced-background="background"] figure { background-color: transparent; }
+
+/* ---- diagrams and framed images ---------------------------------------------------- */
+
+.diagram { margin: 0 0 40px; }
+.diagram svg { display: block; }
+.panel img, .cols img[height] { display: block; width: 100%; object-fit: contain; margin: 0 0 20px; }
+.cols + .cols { margin-top: 48px; }
+.cols + p { margin-top: 48px; }

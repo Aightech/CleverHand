@@ -1,0 +1,4 @@
+# Marp CLI config for the CleverHand decks (see build.sh)
+themeSet: ./theme
+html: true
+allowLocalFiles: true

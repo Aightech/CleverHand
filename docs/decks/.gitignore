@@ -1,0 +1,4 @@
+# build outputs (./build.sh)
+dist/
+*.html
+.*-light.md

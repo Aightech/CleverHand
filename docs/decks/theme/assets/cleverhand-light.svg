@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="440" height="440">
+  <path id="ring" d="M37.56 11.10 A19 19 0 1 0 37.56 32.90" fill="none" stroke="#151B22" stroke-width="3.5" stroke-linecap="round"/>
+  <path id="bus" d="M27 11.5 H29 L31 13.5 V18 M17 11.5 H15 L13 13.5 V18" fill="none" stroke="#56606B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="modules" fill="#B8612A"><rect x="17" y="8" width="10" height="7" rx="1.8"/><rect x="8" y="18" width="10" height="7" rx="1.8"/><rect x="26" y="18" width="10" height="7" rx="1.8"/></g>
+  <path id="burst" d="M10.75 32 H15.25 L17.25 27.5 L20.25 37 L23.25 25 L25.75 36 L27.75 32 H33.25" fill="none" stroke="#1A7185" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,181 +1,139 @@
+<p align="center"><img src="docs/brand/header.svg" alt="CleverHand · open HMI platform · by aightech" width="100%"></p>
+
 # CleverHand
 
-**CleverHand** is an **open-source, modular hardware–software platform for Human–Machine Interfaces (HMI)**, designed to support high-quality biosignal acquisition and multimodal sensory feedback in **research, education, and advanced prototyping**.
+Small open modules that read muscle signals and send touch back.
+Chain boards of about 20 × 20 mm to record EMG and motion, and to drive vibration or
+electrical stimulation, from one controller to a live data stream.
 
-The platform enables the acquisition of physiological signals (EMG, ECG, EEG, IMU, etc.) and the delivery of feedback (electrotactile, vibrotactile, visual), with a strong emphasis on **modularity, reproducibility, and data quality**.
+- **Modular.** One board, one job. 1 to 32 nodes on one chain.
+- **Open.** KiCad files, firmware and host software, all in this repository and its submodules.
+- **Wearable.** Electrodes are gold pads on the PCB; bracelet and adapters for the body.
 
-CleverHand is not a closed product.
-It is an **open infrastructure** intended to be:
+For research, teaching and prototyping. Not a medical device, not a consumer product.
 
-* built and modified by researchers,
-* integrated into experimental systems,
-* and reused across multiple projects without redesigning the stack each time.
+<p align="center"><img src="docs/decks/img/kicad/EMG_DAQ_ADS1298.png" alt="EMG_DAQ_ADS1298, KiCad render" width="30%"> <img src="docs/decks/img/kicad/EMG_DAQ_ADS1298_cu-light.svg" alt="EMG_DAQ_ADS1298, copper layers" width="30%"> <img src="docs/decks/img/render/bracelet.png" alt="Bracelet with EMG nodes, render" width="30%"></p>
 
 ---
 
-## Diagram
+## In numbers
+
+| | |
+|---|---|
+| Nodes per chain | `1–32` |
+| EMG channels | `3` (ADS1293) or `8` (ADS1298) per node, up to `256` per chain |
+| Resolution | `24-bit` |
+| Sampling | up to `4 kHz` (target, not yet measured per module) |
+| Node size | about `20 × 20 mm` |
+| Build cost | about `£10–30` per module |
+| Host paths | config GUI · LSL · Python · C++ |
+| Transports | serial over USB · Wi-Fi TCP / UDP · BLE depending on controller |
+
+---
+
+## How it works
 
 ![CleverHand system diagram](docs/img/diagram.drawio.svg)
 
----
+- A **controller** sits at the head of the chain and talks to the host.
+- Each **node** is a stack: one communication board plus sensor or feedback boards.
+- A flat 18-way cable links node to node.
+- **Address = position.** The *n*-th node takes address *n* at power-up. Identical boards,
+  identical firmware, nothing to program. Swap two nodes and their addresses swap.
+- The controller selects a node on a 5-bit address bus, then talks to it over SPI.
 
-
-## Project philosophy
-
-* **Open by design**
-  All hardware, firmware, and software are open-source. Users may self-manufacture modules or assemble them via standard PCBA services.
-
-* **Research-first, not consumer-first**
-  CleverHand prioritises signal integrity, timing control, and experimental flexibility over plug-and-play simplicity.
-
-* **Access without lock-in**
-  For users who do not want to manufacture hardware themselves, pre-assembled and tested modules may be offered as an *access layer* (shop), without restricting openness.
-
-* **Long-term maintainability**
-  Stable interfaces, documented modules, and explicit quality-control practices are preferred over rapid feature churn.
+Full bus specification: [`hardware/CleverHand-hardware/docs/bus`](hardware/CleverHand-hardware/docs/bus/README.md).
 
 ---
 
-## System overview
+## Modules
 
-CleverHand devices are built by chaining small, specialised modules that share:
+| Board | Role | Part |
+|---|---|---|
+| `EMG_DAQ_ADS1293` | EMG, 3 ch | ADS1293 · 24-bit |
+| `EMG_DAQ_ADS1298` | EMG, 8 ch | ADS1298 · 24-bit |
+| `EMG_INA331` | EMG, 1 ch + accelerometer | INA331 · LIS3DH |
+| `IMU_ICM2094` | 9-axis motion | ICM-20948 |
+| `VIB_STSPIN240` | vibration | STSPIN240 |
+| `FES_AO4882` | electrical stimulation | AO4882 |
+| `COM_MOD` | node communication | HC32L110 |
+| `DRY_ELEC_*`, `JACK_CONN`, `DRY_FLEX` | skin interfaces | gold pads, jack, flex PCB |
+| `S_TEENSY4`, `S_PICO`, `S_XIAO`, `MONO_CTRL` | controllers | Teensy 4, Pico, XIAO, ESP32 |
 
-* a common electrical and communication interface,
-* a unified firmware and data model,
-* and a host-side software stack (GUI, LSL, Python, C++).
-
----
-
-## Repository structure
-
-* [`hardware`](hardware/CleverHand-hardware/README.md)
-  Hardware design files (KiCad), manufacturing data, and module-level documentation.
-* [`software`](software/)
-  * [`driver`](software/driver)
-    Host-side api and libraries (Drivers, LSL streaming, Python/C++ APIs).
-  * [`firmware`](software/firmware/)
-    Embedded firmware for inter-module communication and host interfacing.
-  * [`tools`](software/tools/)
-  Utilities for configuration, testing, and data visualisation:
-
+The generated list with SKUs and readiness is in [`catalog/`](catalog/) (`make catalog`).
+Per-board files and READMEs: [`hardware/CleverHand-hardware`](hardware/CleverHand-hardware/README.md).
 
 ---
 
-## Key features
+## Status · Sep 2026
 
-### Modular architecture
+- Every board is at readiness `DEVELOPMENT`: designed and documented, not yet measured.
+- No QC report yet: noise floor, bandwidth, gain accuracy and drift are still to measure.
+- v3 is in design: Hirose DF40 stack joint, separable bus board, per-node I²C bridge,
+  nRF52840 and ESP32-S3 controllers.
+- Hot-plugging is not supported.
+- The host library is in development and not fully tested.
 
-* 1 to 32 modules per device
-* Sensor, feedback, communication, and interface modules can be freely combined
-
-### Position-based addressing
-
-* Module addresses are inferred from physical position in the chain
-* No hardcoded IDs or manual configuration
-
-### High-quality biosignal acquisition
-
-* Up to **4 kHz sampling rate**
-* **24-bit resolution** (ADS1293 / ADS1298 based modules)
-* Designed for EMG and other low-amplitude physiological signals
-
-### High-density wearable design
-
-* Typical module size: **20 × 20 mm**
-* Integrated gold-plated electrode pads (e.g. 3 × 18 mm)
-* Supports dense spatial sampling
-
-### Flexible connectivity
-
-* Wired: USB, Ethernet
-* Wireless: Bluetooth, Wi-Fi (others possible depending on controller)
-
-### Unified software interface
-
-* Configuration GUI
-* Real-time visualisation
-* LSL streaming
-* Python and C++ APIs
+Readiness levels, in order: `DEVELOPMENT` → `PROTOTYPE` → `ALPHA` → `REFERENCE`.
+Only `REFERENCE` boards are meant for use without direct support. The rules are in
+[`docs/specs`](docs/specs/), the plan in [ROADMAP.md](ROADMAP.md).
 
 ---
 
-## Background and motivation
+## Repository
+
+| Path | What |
+|---|---|
+| [`hardware/CleverHand-hardware`](hardware/CleverHand-hardware/README.md) | KiCad designs, bus spec, manufacturing files |
+| [`software/firmware/hc32l110_clvhd`](software/firmware/hc32l110_clvhd/) | communication-module firmware |
+| [`software/driver/CleverHand-interface`](software/driver/CleverHand-interface/README.md) | C++ library with Python binding, serial and Wi-Fi protocols |
+| [`software/tools/Cleverhand-configGUI`](software/tools/Cleverhand-configGUI/README.md) | Qt configuration and streaming GUI |
+| [`software/tools/clvhd_lslplotter`](software/tools/clvhd_lslplotter/README.md) | LSL live plotter |
+| [`catalog/`](catalog/), [`docs/specs`](docs/specs/) | module catalog, SKU, readiness and QC schemas |
+| [`docs/decks`](docs/decks/README.md) | overview, technical and business slide decks (Marp) |
+
+Clone with the submodules:
+
+```sh
+git clone --recurse-submodules https://github.com/aightech/cleverhand.git
+```
+
+---
+
+## Why it exists
 
 <details>
-<summary>Details</summary>
+<summary>EMG hardware today, and the gap CleverHand aims at</summary>
 
-### Motivation
+EMG measures muscle activation without needles. It drives research in human–machine
+interaction, prosthetics, rehabilitation, exoskeleton control and sports science.
 
-Electromyography (EMG) provides a non-invasive way to measure muscle activation and is widely used in:
+The hardware sits at two ends:
 
-* human–machine interaction,
-* prosthetics and assistive devices,
-* rehabilitation and exoskeleton control,
-* sports science and biomechanics.
+| Device | Price | Channels | Rate | Resolution | Wearable |
+|---|--:|--:|--:|--:|---|
+| MyoWare | ~40 $ | 1 | 200 Hz | 10-bit | yes |
+| Myo armband | ~200 $ | 8 | 200 Hz | 8-bit | yes, discontinued |
+| Delsys Trigno Avanti | ~2 k$ | 16 | 2 kHz | 16-bit | yes |
+| OT Sessantaquattro | ~10 k$ | 64 | 2 kHz | 24-bit | no |
+| OT Muovi+ | ~25 k$ | 4 × 32 | 2 kHz | 24-bit | no |
+| OT Quattrocento | ~50 k$ | 382 | 2 kHz | 24-bit | no |
 
-Despite its importance, existing EMG systems often fall into two extremes:
-
-* **low-cost, low-performance** wearable devices,
-* or **high-performance, high-cost** laboratory systems with limited portability.
-
-### Limitations of existing systems
-
-#### Wearable EMG devices
-
-| Device               | Price   | Electrodes | Sampling rate | Resolution | Notes                         |
-| -------------------- | ------- | ---------- | ------------- | ---------- | ----------------------------- |
-| Myo armband          | ~200 $  | 8 bipolar  | 200 Hz        | 8-bit      | Easy to use, discontinued     |
-| MyoWare              | ~40 $   | 3 bipolar  | 200 Hz        | 10-bit     | Suitable for prototyping only |
-| Delsys Trigno Avanti | ~2000 $ | 16 bipolar | 2000 Hz       | 16-bit     | High quality, expensive       |
-
-#### Non-wearable EMG systems
-
-| Device              | Price  | Channels | Sampling rate | Resolution |
-| ------------------- | ------ | -------- | ------------- | ---------- |
-| OT Sessanta Quattro | ~10 k$ | 64       | 2000 Hz       | 24-bit     |
-| OT Muovi+           | ~25 k$ | 4×32     | 2000 Hz       | 24-bit     |
-| OT Quattrocento     | ~50 k$ | 382      | 2000 Hz       | 24-bit     |
-
-### CleverHand approach
-
-CleverHand aims to **bridge the gap** between these categories by providing:
-
-* modular, wearable, high-density EMG acquisition,
-* research-grade signal quality,
-* and a system that scales from small experiments to complex multi-site recordings.
-
-Each EMG module integrates an ADS1293 or ADS1298 AFE, supporting **3–8 channels per module**, sampled at **4 kHz / 24-bit**. Multiple modules can be chained to increase spatial coverage.
-
-Gold-plated electrode pads on the PCB can be used directly or adapted via interface boards (flex electrodes, snap connectors, jack connectors).
+Approximate list prices. Cheap devices are wearable but coarse; precise ones are expensive and
+tied to the bench. CleverHand targets the middle: wearable, dense, `24-bit`, open, at module
+cost. Whether it matches the lab systems in noise and bandwidth is exactly what the QC phase
+of the [roadmap](ROADMAP.md) has to show.
 
 </details>
 
 ---
 
-## Additional capabilities
+## Contributing
 
-| Feature         | Description                       |
-| --------------- | --------------------------------- |
-| Visual feedback | RGB LEDs per module               |
-| IMU             | Optional inertial sensing modules |
-| Electrotactile  | Optional stimulation modules      |
-| Vibrotactile    | Optional actuator modules         |
-| Attachments     | Bracelet, mesh, custom mounts     |
-| Interfaces      | GUI, LSL, Python, C++             |
+Issues, measurements, fixes and use cases are welcome. Measurements on the existing boards
+help most right now. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
----
+If you use CleverHand in a study, please cite this repository.
 
-## Project status & contributions
-
-CleverHand is an **active research platform**.
-Interfaces and core architecture are stabilising, while individual modules continue to evolve.
-
-Contributions are welcome in the form of:
-
-* issues and bug reports,
-* hardware or firmware improvements,
-* documentation and experiments,
-* or external use cases and feedback.
-
-If you plan to use CleverHand in a study or project, citations and references are appreciated.
-
+Hardware: CERN-OHL-S v2 ([LICENSE-HARDWARE](LICENSE-HARDWARE)) · documentation: CC BY 4.0
+([LICENSE-DOCS](LICENSE-DOCS)) · software: Apache 2.0 ([LICENSE](LICENSE)).

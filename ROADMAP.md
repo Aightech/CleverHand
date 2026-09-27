@@ -1,14 +1,16 @@
-# CleverHand — Roadmap
+# CleverHand · roadmap
 
-This roadmap describes the remaining work required to transition CleverHand from a
-broad experimental platform into a **stable, reference-grade, research-ready HMI system**.
+From a broad experimental platform to a small set of measured, reference-grade modules.
 
-The guiding principle is **qualification before expansion**:
-new features are deprioritised in favour of evaluation, documentation, and reproducibility.
+Principle: **qualify before expanding.** Measurement, documentation and reproducibility come
+before new features. Dates are not set; the order is.
+
+Slide versions: [overview](docs/decks/overview.md) · [technical](docs/decks/technical.md) ·
+[business](docs/decks/business.md).
 
 ---
 
-## Phase 0 — Baseline Stabilisation (NOW)
+## Phase 0 · Baseline stabilisation (now)
 
 **Objective:** Ensure the existing platform is internally consistent and testable.
 
@@ -29,9 +31,9 @@ new features are deprioritised in favour of evaluation, documentation, and repro
 
 ---
 
-## Phase 1 — Core Signal Qualification (Highest Priority)
+## Phase 1 · Core signal qualification (highest priority)
 
-**Objective:** Establish **measurement credibility** for CleverHand’s sensing and actuation.
+**Objective:** Measured numbers for CleverHand’s sensing and actuation.
 
 ### Modules — EMG (critical path)
 
@@ -77,7 +79,7 @@ new features are deprioritised in favour of evaluation, documentation, and repro
 
 ---
 
-## Phase 2 — Interface & Contact Evaluation
+## Phase 2 · Interface and contact evaluation
 
 **Objective:** Understand and document **human–device coupling quality**.
 
@@ -96,9 +98,9 @@ new features are deprioritised in favour of evaluation, documentation, and repro
 
 ---
 
-## Phase 3 — Mechanical Integration & Wearability
+## Phase 3 · Mechanical integration and wearability
 
-**Objective:** Make CleverHand **usable on the body**, not just on the bench.
+**Objective:** Make CleverHand usable on the body, not only on the bench.
 
 ### Casings & Supports
 
@@ -115,9 +117,9 @@ new features are deprioritised in favour of evaluation, documentation, and repro
 
 ---
 
-## Phase 4 — Software & SDK Consolidation
+## Phase 4 · Software and SDK consolidation
 
-**Objective:** Make CleverHand **easy to integrate into existing research workflows**.
+**Objective:** One working pipeline per language, in the tools labs already use.
 
 ### SDKs & Interfaces
 
@@ -141,9 +143,9 @@ new features are deprioritised in favour of evaluation, documentation, and repro
 
 ---
 
-## Phase 5 — Documentation & Externalisation
+## Phase 5 · Documentation and externalisation
 
-**Objective:** Enable **independent adoption** without direct support.
+**Objective:** A new lab gets started without direct support.
 
 ### Documentation
 
@@ -163,9 +165,9 @@ Documentation must be:
 
 ---
 
-## Phase 6 — Reference Stacks & Distribution Readiness
+## Phase 6 · Reference stacks and distribution readiness
 
-**Objective:** Transition from “platform” to **trusted reference system**.
+**Objective:** From platform to reference system: frozen, measured, orderable.
 
 * [ ] Define 1–2 **reference stacks**
 
@@ -177,16 +179,16 @@ Documentation must be:
 
 ---
 
-## Explicit Non-Goals (Until Further Notice)
+## Non-goals (until further notice)
 
-* ❌ Adding new sensing ICs
-* ❌ Adding new communication buses
-* ❌ Optimising for mass production
-* ❌ Turning CleverHand into a consulting-driven product
+* Adding new sensing ICs
+* Adding new communication buses
+* Optimising for mass production
+* Turning CleverHand into a consulting-driven product
 
 ---
 
-## Success Criteria (Project-Level)
+## Success criteria (project level)
 
 CleverHand can be considered **stable** when:
 

@@ -1,0 +1,21 @@
+/* @theme cleverhand-light
+ *
+ * "Datasheet" variant of the cleverhand theme: bright rooms, projectors, print.
+ * Same layout; only the tokens and the theme images change. Tokens from brand.css v0.2.
+ * build.sh --light swaps the theme and the *_cu-dark.svg plots for *_cu-light.svg.
+ */
+
+@import "cleverhand";
+
+section {
+  --bg: #F3F5F7; --surface: #FFFFFF; --line: #D9DEE3;
+  --text: #151B22; --text-2: #38414B; --muted: #56606B;
+  --copper: #B8612A; --signal: #1A7185;
+  --pass: #3E9E6A; --warn: #B7841B; --fail: #C8433D;
+  --f1: #00809E; --f2: #B8612A; --f3: #6B5BC9; --f4: #9A7B1F; --f5: #C04F78;
+  --grat: url("theme/assets/graticule-light.png");
+  --burst-foot: url("theme/assets/burst-footer-light.svg");
+  --burst-cover: url("theme/assets/burst-cover-light.svg");
+  --mark: url("theme/assets/cleverhand-light.svg");
+  --lockup: url("theme/assets/cleverhand-lockup-signed-light.svg");
+}
