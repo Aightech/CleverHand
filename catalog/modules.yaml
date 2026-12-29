@@ -1,3 +1,15 @@
+Setups:
+  Bracelet:
+    BRACELET_FLEX12_ESP32S3:
+      status: DRAFT
+      sku: CH-SETUP-BRACELET_FLEX12_ESP32S3
+      path: CleverHand-hardware/pcb/setup
+      description: Forearm bracelet of 12 EMG sensing modules (24 channels) on the
+        FLEX_ADS12 flex carrier, read by one CTRL_ESP32S3 plugged on the carrier's
+        tab. The flex decodes one chip-select per module (2 x 74HC138 on CSB + AUX0..AUX3),
+        drives every ADC clock from one oscillator, shares SPI and START, returns
+        module 1's DRDY, and chains one WS2812E LED per module from AUX6. Streams
+        over Wi-Fi or USB.
 Tools:
   Bridges:
     BUS_CONN:
@@ -19,7 +31,62 @@ Tools:
       path: CleverHand-hardware/pcb/tool/extension
       description: This extension board let you connect a hmi module (with a 4x4 dry
         interface) to jack connector.
+  Adapter:
+    DBG_DF40:
+      status: DEVELOPMENT
+      sku: CH-TOOL-ADPT-DBG_DF40
+      path: CleverHand-hardware/pcb/tool/adapter
+      description: Passive debug breakout of the DF40 stack joint (H20), DS on top
+        and DP underneath passed pin-to-pin, every pin on two 1x10 2.54 mm rows (15.24
+        mm apart), H20 names on the front silkscreen and B20 names on the back.
+    ADPT_V2:
+      status: DEVELOPMENT
+      sku: CH-TOOL-ADPT-ADPT_V2
+      path: CleverHand-hardware/pcb/tool/adapter
+      description: Passive adapter from the v3 DF40 stack joint (H20 face, receptacle
+        on top) to the v2 single-row 1.27 mm submodule pins on the bottom face, so
+        that existing v2 submodules (H-v2 profile) stack under a v3 master.
+  Carriers:
+    FLEX_ADS12:
+      status: DRAFT
+      sku: CH-TOOL-CARRIER-FLEX_ADS12
+      path: CleverHand-hardware/pcb/tool/carrier
+      description: Flex carrier, 12 x 1 forearm bracelet, for up to 12 EMG_DAQ_ADS1292
+        sensing modules and one MCU module (CTRL); comb outline (5.6 mm spine, one
+        8 x 37 mm finger per module at a 13 mm pitch, CTRL tab at the start), modules
+        fixed by inserts soldered on pads. Replaces the bus for a dense array - one
+        chip-select per module from two 74HC138, one oscillator for every ADC clock,
+        START to all, DRDY from module 1, AREF as the shared right-leg-drive bus;
+        one WS2812E LED per module chained from the CTRL AUX6, one 2x9 1.27 mm IDC
+        per module as the ribbon option if the flex is cut, and a 2x15 1.27 mm main
+        IDC on the CTRL tab that starts one shared 30-way ribbon to every module.
 Controllers:
+  Node:
+    CTRL_ESP32S3:
+      status: DEVELOPMENT
+      sku: CH-CTRL-NODE-CTRL_ESP32S3
+      path: CleverHand-hardware/pcb/controller/node
+      description: 'ESP32-S3 controller (chip-down ESP32-S3FH4R2) in node form factor:
+        Wi-Fi / BLE 5, USB-C with native USB, TI SWRA117D PCB antenna (u.FL option),
+        LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works
+        as a mono node directly on HMI boards or as chain head under a bus board.'
+    CTRL_NRF54L15:
+      status: DEVELOPMENT
+      sku: CH-CTRL-NODE-CTRL_NRF54L15
+      path: CleverHand-hardware/pcb/controller/node
+      description: 'nRF54L15 controller (Raytac AN54LV-15) in node form factor: BLE
+        6.0, USB-C with a CH343P USB-UART bridge (console and MCUboot serial flashing),
+        LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works
+        as a mono node directly on HMI boards or as chain head under a bus board.'
+    CTRL_XIAO:
+      status: DRAFT
+      sku: CH-CTRL-NODE-CTRL_XIAO
+      path: CleverHand-hardware/pcb/controller/node
+      description: Shield for any 14-pin Seeed XIAO module (nRF52840, ESP32-S3, ESP32-C3
+        ...) in node form factor. The XIAO brings its own USB-C, charger, LDO, LED
+        and button; the shield carries the H20 stack joint, the bus passives of the
+        CTRL boards and the battery plug. Mono node only (no chain head, no FLEX_ADS12
+        decoder).
   Shields:
     S_PICO:
       status: DEVELOPMENT
@@ -31,8 +98,9 @@ Controllers:
       status: DEVELOPMENT
       sku: CH-CTRL-SHLD-S_XIAO
       path: CleverHand-hardware/pcb/controller/shield
-      description: This shield is made to connect a XIAO board from seeed studio to
-        the CleverHand bus and control the hmi modules.
+      description: Shield for a Seeed XIAO ESP32-S3 that drives the v2 CleverHand
+        bus (18-way 0.5 mm FPC, up to 31 modules), same cable as S_TEENSY4, with a
+        LiPo plug and an on/off switch for wireless use.
     S_TEENSY4:
       status: DEVELOPMENT
       sku: CH-CTRL-SHLD-S_TEENSY4
@@ -41,6 +109,27 @@ Controllers:
         bus and control the hmi modules.
 Human-Machine Interfaces:
   Communication:
+    COM_MOD_PIC:
+      status: DEVELOPMENT
+      sku: CH-HMI-COM-COM_MOD_PIC
+      path: CleverHand-hardware/pcb/hmi/communication
+      description: 'v3 communication module, version A: PIC16F13145 with CLB address
+        decoder, PCA9306 I2C bridge, STOP chain regeneration. Master footprint of
+        the DF40 stack joint.'
+    COM_MOD_PAK:
+      status: DEVELOPMENT
+      sku: CH-HMI-COM-COM_MOD_PAK
+      path: CleverHand-hardware/pcb/hmi/communication
+      description: 'v3 communication module, version B: HC32L110 firmware unchanged
+        plus SLG46826 GreenPAK address decoder on a private 2-wire link, PCA9306 I2C
+        bridge, STOP chain regeneration. Master footprint of the DF40 stack joint.'
+    BUS_FPC:
+      status: DEVELOPMENT
+      sku: CH-HMI-COM-BUS_FPC
+      path: CleverHand-hardware/pcb/hmi/communication
+      description: 'Passive bus board: two 18-way 0.5 mm FPC connectors (IN / OUT)
+        in the v2 cable pinout, mapped onto the DF40 stack joint. Sits on top of a
+        COM module or a CTRL node.'
     MONO_CTRL:
       status: DEVELOPMENT
       sku: CH-HMI-COM-MONO_CTRL
@@ -48,6 +137,20 @@ Human-Machine Interfaces:
       description: This module is a standalone controller node that can be used to
         control a single submodule. It enanble standalone hmi module without the need
         for a cleverhand bus.
+    XIAO_COM:
+      status: DEVELOPMENT
+      sku: CH-HMI-COM-XIAO_COM
+      path: CleverHand-hardware/pcb/hmi/communication
+      description: Mono controller in node form factor built around a Seeed XIAO ESP32-S3,
+        with an ICM-42670 IMU, a BQ27421 battery fuel gauge and a WS2812 status LED.
+        Sits directly on a submodule stack; no bus connector.
+    BUS_IDC:
+      status: DEVELOPMENT
+      sku: CH-HMI-COM-BUS_IDC
+      path: CleverHand-hardware/pcb/hmi/communication
+      description: 'Passive bus board: one 2x9 1.27 mm IDC header for a continuous
+        18-conductor ribbon (mid-ribbon tap) plus a 2-pin STOP neighbour link, mapped
+        onto the DF40 stack joint.'
     COM_MOD:
       status: DEVELOPMENT
       sku: CH-HMI-COM-COM_MOD
@@ -55,6 +158,13 @@ Human-Machine Interfaces:
       description: This module is responsible for handling the communication between
         the different modules of the controller node.
   Submodules:
+    EMG_INA331_LIS:
+      status: DEVELOPMENT
+      sku: CH-HMI-SUBM-EMG_INA331_LIS
+      path: CleverHand-hardware/pcb/hmi/submodule/sensor
+      description: This module is a data acquisition module that embeds the INA331
+        and a LIS3DH accelerometer. The INA331 is responsible for acquiring the EMG
+        signals from the electrodes while the LIS3DH provides the accelerometer signals.
     IMU_ICM2094:
       status: DEVELOPMENT
       sku: CH-HMI-SUBM-IMU_ICM2094
@@ -74,6 +184,13 @@ Human-Machine Interfaces:
       sku: CH-HMI-SUBM-EMG_DAQ_ADS1298
       path: CleverHand-hardware/pcb/hmi/submodule/sensor
       description: This module is a data acquisition module that embeds the ADS1298
+        analog front-end. It is responsible for acquiring the EMG signals from the
+        electrodes.
+    EMG_DAQ_ADS1292:
+      status: DEVELOPMENT
+      sku: CH-HMI-SUBM-EMG_DAQ_ADS1292
+      path: CleverHand-hardware/pcb/hmi/submodule/sensor
+      description: This module is a data acquisition module that embeds the ADS1292
         analog front-end. It is responsible for acquiring the EMG signals from the
         electrodes.
     EMG_INA331:
@@ -98,6 +215,13 @@ Human-Machine Interfaces:
       description: This module is a electrical stimulation module that embeds 2 AO4882
         MOSFETs. It is responsible for generating the electrical stimulation signals
         that will be sent to the electrodes.
+    VIB_DRV2625:
+      status: DEVELOPMENT
+      sku: CH-HMI-SUBM-VIB_DRV2625
+      path: CleverHand-hardware/pcb/hmi/submodule/feedback
+      description: 'Haptic feedback submodule: DRV2625 LRA/ERM driver on the node-local
+        I2C segment, waveform library and closed-loop LRA drive, EN from the stack
+        field. H-i2c profile.'
   Interfaces:
     DRY_ELEC_6CH_THIN:
       status: DEVELOPMENT
