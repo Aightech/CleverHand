@@ -9,6 +9,7 @@ with open("docs/specs/sku_schema.yaml", "r") as f:
     sku_format = yaml.safe_load(f)
 sku_prefix = sku_format["sku"]["prefix"]
 sku_sep = sku_format["sku"]["separator"]
+sku_nofamily = sku_format["sku"].get("without_family", [])
 sku_catmap = sku_format["fields"]["CATEGORY"]["allowed"]
 sku_catmapRev = {v[0]: [k, v[1]] for k, v in sku_catmap.items()}
 sku_fammap = sku_format["fields"]["FAMILY"]["allowed"]
@@ -29,7 +30,8 @@ def check_SKU(sku, path):
     """Check the SKU format."""
     # check each field are in map
     skul = sku.split(sku_sep)
-    if len(skul) != 4:
+    has_family = len(skul) < 2 or skul[1] not in sku_nofamily
+    if len(skul) != (4 if has_family else 3):
         print(f"SKU {sku} has wrong format")
         return False
     if skul[0] != sku_prefix:
@@ -38,11 +40,11 @@ def check_SKU(sku, path):
     if skul[1] not in sku_catmap:
         print(f"SKU {sku} has wrong category {skul[1]} not in {sku_catmap}")
         return False
-    if skul[2] not in sku_fammap:
+    if has_family and skul[2] not in sku_fammap:
         print(f"SKU {sku} has wrong family {skul[2]} not in {sku_fammap}")
         return False
-    if skul[3] != path.split("/")[-1].upper():
-        print(f"SKU {sku} has wrong model {skul[3]} not in {path.split('/')[-1].upper()}")
+    if skul[-1] != path.split("/")[-1].upper():
+        print(f"SKU {sku} has wrong model {skul[-1]} not in {path.split('/')[-1].upper()}")
         return False
     return True
 

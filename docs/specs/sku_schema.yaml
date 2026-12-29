@@ -9,6 +9,8 @@ sku:
   casing: "UPPERCASE"
   allowed_charset: "A-Z0-9-_"
   structure: ["PREFIX", "CATEGORY", "FAMILY", "MODEL", "VARIANT?"]
+  # categories whose SKU has no FAMILY level: PREFIX-CATEGORY-MODEL
+  without_family: ["SETUP"]
 
 fields:
   rules:
@@ -25,6 +27,7 @@ fields:
       CTRL: [controller, Controllers]
       HMI: [hmi, Human-Machine Interfaces]
       TOOL: [tool, Tools]
+      SETUP: [setup, Setups]   # several boards assembled into one device
       CASE: [case, Cases]
       BND: [bundle, Bundles]
       DL: [download, Downloads]
@@ -35,6 +38,7 @@ fields:
     allowed:
       # CTRL
       SHLD: [shield, Shields]
+      NODE: [node, Node]   # v3 controller that is also the master of its node stack
       # HMI
       COM: [communication, Communication]
       SUBM: [submodule, Submodules]
@@ -42,6 +46,8 @@ fields:
       # TOOL
       BRDG: [bridge, Bridges]
       EXTN: [extension, Extensions]
+      ADPT: [adapter, Adapter]
+      CARRIER: [carrier, Carriers]
 
   MODEL:
     description: >
@@ -82,6 +88,8 @@ examples:
   valid:
     - "CH-HMI-SENS-EMG-ADS1293"
     - "CH-HMI-COM-MOD"
+    - "CH-CTRL-NODE-CTRL_ESP32S3"
+    - "CH-SETUP-BRACELET_FLEX12_ESP32S3"
     - "CH-CTRL-STANDALONE-ESP32-R2"
     - "CH-ACC-CABLE-FPC20-10CM"
     - "CH-CASE-HMI-S-BLK"

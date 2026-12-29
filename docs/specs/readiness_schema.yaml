@@ -1,6 +1,15 @@
 version: 1
 
 levels:
+  DRAFT:
+    description: "Design in progress: schematic, placement or assembly not finished, nothing to build yet."
+    shop_eligible: false
+    qc_required: "NONE"
+    minimum_requirements:
+      - "README"
+    expectations:
+      - "Not buildable; anything may change."
+
   DEVELOPMENT:
     description: "Module under development, not yet ready for external use."
     shop_eligible: false
